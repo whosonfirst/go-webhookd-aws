@@ -23,14 +23,7 @@ import (
 var preamble_re *regexp.Regexp
 
 func init() {
-
-	ctx := context.Background()
-	err := dispatcher.RegisterDispatcher(ctx, "lambda", NewLambdaDispatcher)
-
-	if err != nil {
-		panic(err)
-	}
-
+	dispatcher.MustRegisterDispatcher(context.Background(), "lambda", NewLambdaDispatcher)
 	preamble_re = regexp.MustCompile(`^#\s?([^\s]+)\s(.*)$`)
 }
 
